@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bill Sheet — Maheshwari Wholesale Kiranam</title><link rel="icon" href="/images/logo.jpg"><link rel="stylesheet" href="/store.css">
+<style>
+  @media print {
+    .topbar, .no-print, .crumb { display: none !important; }
+    .box { border: none; box-shadow: none; }
+  }
+  .buyer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .buyer-grid input, .buyer-grid select { padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+</style></head>
+<body><header id="topbar" class="topbar"></header><main class="wrap">
+  <div class="crumb"><a href="/index.html">Portal</a> / Session Bill Sheet</div>
+  <div class="head">
+    <h1>Session Bill Sheet &amp; GST Invoice</h1>
+    <div class="no-print" style="display:flex;gap:8px;">
+      <button class="pill" onclick="window.print()">Print Invoice</button>
+      <button class="pill" onclick="clearBasket()">Clear Sheet</button>
+    </div>
+  </div>
+
+  <div class="box no-print">
+    <div class="buyer-grid">
+      <input id="buyerName" placeholder="Buyer / Kirana / Hotel Name">
+      <input id="buyerGstin" placeholder="GSTIN (optional)">
+      <input id="buyerPhone" placeholder="Mobile / WhatsApp">
+      <select id="payMode">
+        <option value="CASH">Cash Counter</option>
+        <option value="UPI">UPI Transfer</option>
+        <option value="UDHAAR">Khata / Credit</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="box" id="billBox"></div>
+  <div class="msg" id="lockMsg"></div>
+</main><script src="/store.js"></script><script>
+  renderTopbar('basket');
+  const box = document.getElementById('billBox');
+  const items = getBasket();
+
+  function clearBasket(){ saveBasket([]); location.reload(); }
+
+  async function lockSessionBill(){
+    const mode = getMode().toUpperCase();
+    const payload = {
+      sessionId: getSessionId(),
+      pricingMode: mode,
+      buyerName: document.getElementById('buyerName').value.trim(),
+      buyerGstin: document.getElementById('buyerGstin').value.trim(),
+      buyerPhone: document.getElementById('buyerPhone').value.trim(),
+      paymentMode: document.getElementById('payMode').value,
+      items: items.map(i => ({ productId: i.productId, quantity: i.qty }))
+    };
+    const res = await fetch('/orders', {
+      method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload)
+    });
+    if(!res.ok){
+      document.getElementById('lockMsg').textContent = `Could not lock bill (${res.status}): ${await res.text()}. Ensure items are DB-backed SKUs.`;
+      return;
+    }
+    const order = await res.json();
+    saveBasket([]);
+    const buyer = document.getElementById('buyerName').value.trim() || 'Walk-in Counter';
+    const pay = document.getElementById('payMode').value;
+    document.getElementById('lockMsg').textContent = `Locked Order #${order.id} for ${buyer} (${pay}, ${order.pricingMode}) — Total ₹${order.totalAmount}. Stock decremented.`;
+    box.innerHTML = '<p>Bill locked and cleared. <a href="/admin.html" style="color:var(--brand);font-weight:700;">View in SKU Desk →</a></p>';
+  }
+
+  if(!items.length){
+    box.innerHTML = '<p>Bill sheet is empty. <a href="/categories.html" style="color:var(--brand);font-weight:700;">Browse A-to-Z Index →</a></p>';
+  } else {
+    let subtotal = 0, retailSum = 0;
+    const rowsHtml = items.map(i=>{
+      const unit = getMode()==='wholesale'?Number(i.wholesalePrice||i.retailPrice):Number(i.retailPrice);
+      const retUnit = Number(i.retailPrice || unit);
+      const line = unit * i.qty;
+      subtotal += line;
+      retailSum += retUnit * i.qty;
+      return `<div class="row"><div><strong>${i.productName}</strong><div class="pack">${i.brand||'Kirana'} · HSN ${i.hsn||'0000'} · ₹${unit} × ${i.qty}</div></div><strong>₹${line}</strong></div>`;
+    }).join('');
+    const gstEst = Math.round(items.reduce((sum, i) => {
+      const unit = getMode()==='wholesale'?Number(i.wholesalePrice||i.retailPrice):Number(i.retailPrice);
+      return sum + (unit * i.qty * gstRateForCategory(i.category));
+    }, 0) * 100) / 100;
+    const savings = Math.max(0, Math.round((retailSum - subtotal) * 100) / 100);
+    const buyer = document.getElementById('buyerName').value.trim();
+    const gstin = document.getElementById('buyerGstin').value.trim();
+    const headerNote = (buyer || gstin)
+      ? `<div class="row"><div><strong>Billed To:</strong> ${buyer || 'Counter'} ${gstin ? '· GSTIN: ' + gstin : ''}</div><span>${document.getElementById('payMode').value}</span></div>`
+      : '';
+    box.innerHTML = headerNote + rowsHtml + `
+      <div class="row"><span>Subtotal (${getMode().toUpperCase()})</span><strong>₹${subtotal.toFixed(2)}</strong></div>
+      <div class="row"><span>Itemized GST Est. (CGST + SGST)</span><strong>₹${gstEst.toFixed(2)}</strong></div>
+      <div class="row"><span>Savings vs. Retail Slab</span><strong>₹${savings.toFixed(2)}</strong></div>
+      <div class="row"><strong>Grand Total (Est.)</strong><strong>₹${(subtotal + gstEst).toFixed(2)}</strong></div>
+      <div class="no-print" style="margin-top:14px;"><button class="btn-accent" onclick="lockSessionBill()">Lock Session Bill</button></div>`;
+  }
+</script></body></html>

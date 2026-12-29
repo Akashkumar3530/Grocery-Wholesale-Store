@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SKU Spec — Maheshwari Wholesale Kiranam</title><link rel="stylesheet" href="/store.css"></head>
+<body><header id="topbar" class="topbar"></header><main class="wrap">
+  <div class="crumb"><a href="/index.html">Portal</a> / <a href="/categories.html">A-to-Z Index</a> / SKU Sheet</div>
+  <div class="detail" id="detail">Loading...</div>
+</main><script src="/store.js"></script><script>
+  renderTopbar('categories');
+  const id = Number(new URLSearchParams(location.search).get('id'));
+  fetchAllProducts().then(list=>{
+    const p = list.find(x=>Number(x.productId)===id) || list[0];
+    document.getElementById('detail').innerHTML = `
+      <img src="${imgFor(p)}" onerror="this.onerror=null;this.src='/images/default.png';">
+      <div>
+        <div class="meta-top"><span class="badge">${p.category}</span><span class="brand-tag">${p.brand||'Kirana'} · HSN ${p.hsn||'0000'}</span></div>
+        <h1 style="margin:8px 0 6px;">${p.productName}</h1>
+        <p class="pack">Pack: ${p.pack||'Standard Pack'} · Master Case: ${p.caseQty||1} units · Stock: ${p.quantity}</p>
+        <div class="row"><span>Wholesale Rate</span><strong>₹${p.wholesalePrice}</strong></div>
+        <div class="row"><span>Retail Rate</span><strong>₹${p.retailPrice}</strong></div>
+        <div class="row"><span>Reference MRP</span><strong>₹${p.mrp||Math.round(p.retailPrice*1.15)}</strong></div>
+        <div class="cta" style="margin-top:16px;">
+          <button class="btn-accent" onclick='stepBasket(${JSON.stringify(p)},1); alert("Added to Bill Sheet.");'>Add to Session Bill Sheet</button>
+          <a class="btn-light" href="/basket.html" style="border:1px solid var(--line);">Open Bill Sheet</a>
+        </div>
+      </div>`;
+  });
+</script></body></html>

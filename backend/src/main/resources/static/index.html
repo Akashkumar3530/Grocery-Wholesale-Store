@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Maheshwari Wholesale Kiranam — Welcome</title>
+  <link rel="icon" href="/images/logo.jpg">
+  <link rel="stylesheet" href="/store.css">
+  <style>
+    .poster {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(234,179,8,.28), transparent 40%),
+        linear-gradient(135deg, #0c2340 0%, #14365d 52%, #1f5a3d 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+    }
+    .poster-card {
+      max-width: 1080px;
+      width: 100%;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 22px;
+      padding: 36px 32px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 24px 60px rgba(0,0,0,.32);
+    }
+    .poster h1 { font-size: clamp(30px, 5vw, 52px); line-height: 1.08; margin: 10px 0 12px; }
+    .poster p { color: #e2e8f0; font-size: 16px; max-width: 62ch; margin: 0 0 22px; }
+    .poster-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .poster-tags a {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.22);
+      color: #fff;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: .14s;
+    }
+    .poster-tags a:hover { background: rgba(234,179,8,.24); border-color: #fde047; color: #fef08a; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin: 18px 0 16px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi span { display: block; font-size: 12px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .kpi strong { font-size: 26px; color: var(--brand); }
+    .kpi.warn strong { color: #b91c1c; }
+    .missing-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <section id="posterView" class="poster">
+    <div class="poster-card">
+      <div class="poster-logo-wrap">
+        <img src="/images/logo.jpg" alt="MW Maheshwari Wholesale Logo" onerror="this.style.display='none';">
+        <div>
+          <strong>MW · MAHESHWARI_WHOLESALE</strong>
+          <small>A-TO-Z KIRANA &amp; RETAIL COUNTER</small>
+        </div>
+      </div>
+      <h1>Maheshwari Wholesale Kiranam</h1>
+      <p>Wholesale bags, retail packs, and everyday household essentials under one roof—tap any department below or enter the store to check live stock and restock gaps.</p>
+      <div class="poster-tags" id="posterTags"></div>
+      <div class="cta">
+        <button class="btn-accent" onclick="enterStore()" style="font-size:15px;padding:13px 22px;">Enter Store &amp; Stock Summary →</button>
+        <a class="btn-light" href="/categories.html" style="padding:13px 20px;">A-to-Z Index</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="storeView" class="hidden">
+    <header id="topbar" class="topbar"></header>
+    <main class="wrap">
+      <div class="head">
+        <h1>Store Inventory Overview</h1>
+        <button class="pill" onclick="showPoster()">Show Welcome Poster</button>
+      </div>
+
+      <div class="kpi-grid">
+        <a class="kpi kpi-btn" href="/aisle.html"><span>Total Items Shown</span><strong id="kpiTotal">0</strong></a>
+        <a class="kpi kpi-btn" href="/aisle.html?q=DB"><span>Saved in Store DB</span><strong id="kpiDb">0</strong></a>
+        <a class="kpi kpi-btn" href="/categories.html"><span>Catalogue Items</span><strong id="kpiCatalog">0</strong></a>
+        <a class="kpi kpi-btn warn" href="#missingSection"><span>Needs Restock / Missing</span><strong id="kpiMissing">0</strong></a>
+      </div>
+
+      <div class="missing-box" id="missingSection">
+        <div id="missingSummary">Checking department stock...</div>
+        <div class="missing-chips" id="missingChips"></div>
+      </div>
+
+      <div class="portal-hero">
+        <aside class="side-index">
+          <h3>A-to-Z Aisles</h3>
+          <div id="sideLinks"></div>
+        </aside>
+        <section class="banner">
+          <div>
+            <h1>Maheshwari Wholesale Kiranam</h1>
+            <p>Switch between Wholesale and Retail slabs, open any aisle variety page, or tap a restock chip above to add items directly.</p>
+          </div>
+          <div class="cta">
+            <a class="btn-accent" href="/categories.html">Browse Full A-to-Z Index</a>
+            <a class="btn-light" href="/aisle.html?slug=rice-grains">Rice Varieties</a>
+            <a class="btn-light" href="/admin.html">Inventory Desk</a>
+          </div>
+        </section>
+      </div>
+
+      <div class="head"><h2>Department Directory</h2><a class="crumb" href="/categories.html">All categories →</a></div>
+      <div class="cat-grid" id="catGrid"></div>
+
+      <div class="head"><h2>Featured Products</h2><a class="crumb" href="/aisle.html">View full catalog →</a></div>
+      <div class="prod-grid" id="featured"></div>
+    </main>
+  </div>
+
+  <script src="/store.js"></script>
+  <script>
+    function enterStore() {
+      sessionStorage.setItem('mwk_entered', '1');
+      document.getElementById('posterView').classList.add('hidden');
+      document.getElementById('storeView').classList.remove('hidden');
+    }
+    function showPoster() {
+      sessionStorage.removeItem('mwk_entered');
+      document.getElementById('storeView').classList.add('hidden');
+      document.getElementById('posterView').classList.remove('hidden');
+    }
+    if (sessionStorage.getItem('mwk_entered') === '1') enterStore();
+
+    renderTopbar('home');
+    document.getElementById('posterTags').innerHTML = MWK_AISLES.map(a =>
+      `<a href="/aisle.html?slug=${a.slug}">${a.name}</a>`
+    ).join('');
+    document.getElementById('sideLinks').innerHTML = MWK_AISLES.map(a =>
+      `<a href="/aisle.html?slug=${a.slug}"><span>${a.name}</span><span>›</span></a>`
+    ).join('');
+    document.getElementById('catGrid').innerHTML = MWK_AISLES.map(a =>
+      `<a class="cat-card" href="/aisle.html?slug=${a.slug}"><img src="${a.img}" onerror="this.onerror=null;this.src='/images/default.png';"><strong>${a.name}</strong><span>${a.subs.slice(1).join(' · ')}</span></a>`
+    ).join('');
+
+    fetchAllProducts().then(list => {
+      const dbRows = list.filter(p => p.fromDb);
+      const catalogRows = list.filter(p => !p.fromDb);
+      const outOfStock = list.filter(p => Number(p.quantity || 0) <= 0);
+
+      const missingAisles = MWK_AISLES.filter(a => {
+        const tokens = a.name.toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ').filter(t => t.length > 2);
+        return !dbRows.some(p => {
+          const hay = normalizeCategory(p.category || p.productName).toLowerCase();
+          return tokens.some(t => hay.includes(t));
+        });
+      });
+
+      document.getElementById('kpiTotal').textContent = list.length;
+      document.getElementById('kpiDb').textContent = dbRows.length;
+      document.getElementById('kpiCatalog').textContent = catalogRows.length;
+      document.getElementById('kpiMissing').textContent = outOfStock.length + missingAisles.length;
+
+      document.getElementById('missingSummary').innerHTML =
+        `<strong>${outOfStock.length}</strong> out-of-stock item(s) · <strong>${missingAisles.length}</strong> department(s) without a saved database item yet:`;
+
+      document.getElementById('missingChips').innerHTML = missingAisles.length
+        ? missingAisles.map(a => `<a class="missing-chip" href="/admin.html?category=${encodeURIComponent(a.name)}">+ Add ${a.name}</a>`).join('')
+        : '<span class="missing-chip">All departments stocked</span>';
+
+      document.getElementById('featured').innerHTML = list.slice(0, 8).map(productCardHtml).join('');
+    });
+  </script>
+<script id="mwk-home-hydrate">
+(async function () {
+  try {
+    const res = await fetch('/products', { cache: 'no-store' });
+    if (!res.ok) return;
+    const products = await res.json();
+    if (!Array.isArray(products) || !products.length) return;
+
+    const totalUnits = products.reduce((s, p) => s + Number(p.quantity ?? 0), 0);
+    const lowStock = products.filter(p => Number(p.quantity ?? 0) <= 15).length;
+    const cats = [...new Set(products.map(p => p.category).filter(Boolean))];
+
+    const map = [
+      ['kpiTotal', products.length],
+      ['kpiDb', products.length],
+      ['kpiCatalog', totalUnits],
+      ['kpiMissing', lowStock],
+    ];
+    for (const [id, val] of map) {
+      const el = document.getElementById(id);
+      if (el && (el.textContent || '').trim() === '0') el.textContent = String(val);
+    }
+
+    const sumEl = document.getElementById('missingSummary');
+    if (sumEl && (sumEl.textContent || '').includes('Checking department stock')) {
+      sumEl.textContent = `Live DB: ${products.length} SKUs · ${totalUnits} total units · ${cats.length} departments · ${lowStock} low-stock`;
+    }
+  } catch (e) {
+    console.error('mwk-home-hydrate:', e);
+  }
+})();
+</script>
+<script id="mwk-home-grids">
+(async function () {
+  const catImg = (cat) => {
+    const t = String(cat || '').toLowerCase();
+    if (t.includes('dairy')) return '/images/dairy.jpg';
+    if (t.includes('fruit') || t.includes('veg')) return '/images/fruits.jpg';
+    if (t.includes('rice') || t.includes('grain')) return '/images/basmati-rice.jpg';
+    if (t.includes('flour') || t.includes('atta')) return '/images/flour.jpg';
+    if (t.includes('dal') || t.includes('pulse')) return '/images/toor-dal.jpg';
+    if (t.includes('oil') || t.includes('ghee')) return '/images/oil.jpg';
+    if (t.includes('spice') || t.includes('masala')) return '/images/spices.jpg';
+    if (t.includes('sugar') || t.includes('salt') || t.includes('staple')) return '/images/sugar.jpg';
+    if (t.includes('clean')) return '/images/cleaning.jpg';
+    if (t.includes('snack') || t.includes('tea') || t.includes('coffee')) return '/images/snacks.jpg';
+    return '/images/household.jpg';
+  };
+  const slugOf = (cat) => String(cat || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+  try {
+    const res = await fetch('/products', { cache: 'no-store' });
+    if (!res.ok) return;
+    const products = await res.json();
+    if (!Array.isArray(products) || !products.length) return;
+
+    const byCat = new Map();
+    for (const p of products) {
+      const c = p.category || 'General Kirana';
+      if (!byCat.has(c)) byCat.set(c, []);
+      byCat.get(c).push(p);
+    }
+
+    const catGrid = document.getElementById('catGrid');
+    if (catGrid && !catGrid.children.length) {
+      catGrid.innerHTML = [...byCat.entries()].map(([cat, list]) => {
+        const units = list.reduce((s, x) => s + Number(x.quantity ?? 0), 0);
+        const img = catImg(cat);
+        return `<a class="card" href="/aisle.html?slug=${encodeURIComponent(slugOf(cat))}">
+          <img src="${img}" alt="${cat}" onerror="this.src='/images/dairy.jpg'">
+          <strong>${cat}</strong>
+          <small>${list.length} SKUs · ${units} units</small>
+        </a>`;
+      }).join('');
+    }
+
+    const featured = document.getElementById('featured');
+    if (featured && !featured.children.length) {
+      featured.innerHTML = products.slice(0, 12).map(p => {
+        const info = typeof window.mwkFormatCardPricing === 'function'
+          ? window.mwkFormatCardPricing(p, 'wholesale')
+          : { active: p.wholesalePrice ?? p.retailPrice ?? 0, mrp: p.mrp ?? p.retailPrice ?? 0, off: 0, stock: { label: `Stock · ${p.quantity ?? 0}` }, brand: p.brand || 'Maheshwari Wholesale', pack: p.packLabel || 'Wholesale Pack', hsn: p.hsn || '' };
+        const img = (() => {
+          const n = String(p.productName || '').toLowerCase();
+          if (n.includes('atta')) return '/images/sku-atta.jpg';
+          if (n.includes('curd')) return '/images/sku-curd.jpg';
+          if (n.includes('masala') || n.includes('spice')) return '/images/sku-masala.jpg';
+          if (n.includes('milk')) return '/images/sku-milk.jpg';
+          if (n.includes('onion')) return '/images/sku-onion.jpg';
+          if (n.includes('tea')) return '/images/sku-tea.jpg';
+          if (n.includes('snack') || n.includes('bhujia')) return '/images/sku-snacks.jpg';
+          return catImg(p.category);
+        })();
+        return `<div class="card" data-product-id="${p.productId}">
+          <img src="${img}" alt="${p.productName}" onerror="this.src='/images/dairy.jpg'">
+          <strong>${p.productName}</strong>
+          <div class="mwk-subline">${info.brand} · ${info.pack}${info.hsn ? ` · HSN ${info.hsn}` : ''}</div>
+          <div class="mwk-card-meta">
+            <span class="mwk-badge mwk-badge-ok">${info.stock.label}</span>
+            ${info.off > 0 ? `<span class="mwk-badge mwk-badge-off">${info.off}% OFF</span>` : ''}
+          </div>
+          <div class="price">WS ₹${info.active}${info.mrp > info.active ? `<span class="mwk-price-strike">MRP ₹${info.mrp}</span>` : ''}</div>
+        </div>`;
+      }).join('');
+    }
+
+    const chips = document.getElementById('missingChips');
+    if (chips && !chips.children.length) {
+      const low = products.filter(p => Number(p.quantity ?? 0) <= 15);
+      chips.innerHTML = low.length
+        ? low.map(p => `<span class="chip">${p.productName} (${p.quantity ?? 0})</span>`).join('')
+        : '<span class="chip">All 33 SKUs above low-stock threshold</span>';
+    }
+  } catch (e) {
+    console.error('mwk-home-grids:', e);
+  }
+})();
+</script>
+<script id="mwk-quick-restock">
+(async function () {
+  try {
+    const res = await fetch('/products', { cache: 'no-store' });
+    if (!res.ok) return;
+    const products = await res.json();
+    window.__MWK_PRODUCTS__ = products;
+    const chips = document.getElementById('missingChips');
+    if (!chips) return;
+    const low = products.filter(p => Number(p.quantity ?? 0) <= 15);
+    if (!low.length) return;
+    chips.innerHTML = low.map(p =>
+      `<button type="button" class="chip" data-restock-id="${p.productId}" data-restock-qty="${p.quantity ?? 0}" title="Click to add +10 units">${p.productName} (${p.quantity ?? 0}) +10</button>`
+    ).join('');
+    chips.addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-restock-id]');
+      if (!btn) return;
+      const id = Number(btn.dataset.restockId);
+      const nextQty = Number(btn.dataset.restockQty || 0) + 10;
+      const item = products.find(x => Number(x.productId) === id);
+      if (!item) return;
+      const body = { ...item, quantity: nextQty };
+      const r = await fetch(`/products/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      }).catch(() => null);
+      if (r && r.ok) {
+        btn.dataset.restockQty = String(nextQty);
+        btn.textContent = `${item.productName} (${nextQty}) +10`;
+      }
+    });
+  } catch (_) {}
+})();
+</script>
+</body>
+</html>

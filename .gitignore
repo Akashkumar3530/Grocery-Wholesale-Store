@@ -1,0 +1,55 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+admin-cookies.txt
+*.pem
+*.key
+
+# Java / Maven
+target/
+**/target/
+.mvn/wrapper/maven-wrapper.jar
+
+# Node
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+
+# Backups
+*.bak
+*.backup
+*.save
+.bak_archive/
+
+# Database backups
+*.sql
+*.dump
+
+# ZIP backups
+*.zip
+
+# Mac
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+.classpath
+.project
+.settings/
+
+# Additional exclusions
+.DS_Store
+*-backup.*
+*.pre-clean.css
+
+# Duplicate or temporary frontend folders
+backend/frontend/
+frontend 2/
+
+# Local sample and backup files
+/app.jsx
+frontend/src/AdminDashboard-before-restore.css

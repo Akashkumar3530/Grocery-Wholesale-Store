@@ -1,0 +1,638 @@
+
+.admin-orders {
+    padding: 25px;
+    color: #222;
+}
+
+.orders-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.orders-header h2 {
+    margin-bottom: 5px;
+    font-size: 26px;
+}
+
+.orders-header p {
+    color: #777;
+}
+
+.refresh-btn {
+    background: #176b45;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.refresh-btn:hover {
+    background: #105236;
+}
+
+.orders-summary {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.order-stat {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    min-width: 190px;
+    flex: 1;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.order-stat h3 {
+    color: #176b45;
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.order-stat p {
+    color: #777;
+}
+
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.order-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.order-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+    gap: 12px;
+}
+
+.order-card-header h3 {
+    margin-bottom: 6px;
+}
+
+.order-card-header span {
+    color: #777;
+    font-size: 13px;
+}
+
+.order-total {
+    color: #176b45;
+    font-size: 20px;
+}
+
+.order-customer,
+.order-details,
+.ordered-products {
+    margin-top: 20px;
+}
+
+.order-customer h4,
+.ordered-products h4 {
+    margin-bottom: 12px;
+}
+
+.order-customer p,
+.order-details p {
+    margin: 8px 0;
+    color: #555;
+    overflow-wrap: anywhere;
+}
+
+.order-table-wrapper {
+    overflow-x: auto;
+}
+
+.order-table-wrapper table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.order-table-wrapper th,
+.order-table-wrapper td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.order-table-wrapper th {
+    background: #f3f7f4;
+    color: #176b45;
+}
+
+.order-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+    gap: 10px;
+}
+
+.order-footer span {
+    color: #176b45;
+    font-weight: 600;
+}
+
+.order-footer strong {
+    font-size: 18px;
+}
+
+.orders-error {
+    background: #ffe8e8;
+    color: #b42318;
+    padding: 12px;
+    border-radius: 7px;
+    margin-bottom: 15px;
+}
+
+.no-orders {
+    text-align: center;
+    padding: 50px;
+    background: white;
+    border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+    .admin-orders {
+        padding: 12px;
+    }
+
+    .orders-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .order-card {
+        padding: 14px;
+    }
+
+    .order-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .order-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* PDF INVOICE BUTTON */
+
+.invoice-section {
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.download-invoice-btn {
+    background: #23834b;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.download-invoice-btn:hover {
+    background: #176638;
+}
+
+.download-invoice-btn:active {
+    transform: scale(0.98);
+}
+
+/* ORDER SEARCH AND FILTERS */
+
+.order-filters {
+    background: #ffffff;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 10px;
+    border: 1px solid #e5e5e5;
+}
+
+.order-filters h3 {
+    margin-top: 0;
+    color: #222222;
+}
+
+.order-filter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.order-filter-controls input,
+.order-filter-controls select {
+    padding: 11px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #222222;
+    font-size: 14px;
+}
+
+.order-filter-controls input {
+    flex: 2;
+    min-width: 220px;
+}
+
+.order-filter-controls select {
+    flex: 1;
+    min-width: 160px;
+}
+
+.clear-filters-btn {
+    background: #555555;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 11px 16px;
+    cursor: pointer;
+}
+
+.clear-filters-btn:hover {
+    background: #333333;
+}
+
+.order-filters p {
+    color: #555555;
+    margin-bottom: 0;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .order-filter-controls {
+        flex-direction: column;
+    }
+
+    .order-filter-controls input,
+    .order-filter-controls select {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+/* =========================================
+   WHOLESALE KIRANAM - ORDER MANAGEMENT UI
+========================================= */
+
+/* Orders list layout */
+
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-top: 22px;
+  }
+  
+  /* Individual order card */
+  
+  .orders-list .order-card {
+    background: #ffffff;
+    border: 1px solid #e3ebef;
+    border-radius: 17px;
+    padding: 21px;
+    margin: 0;
+    box-shadow: 0 4px 16px rgba(20, 40, 60, 0.045);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+    overflow: hidden;
+  }
+  
+  .orders-list .order-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px rgba(20, 40, 60, 0.09);
+  }
+  
+  /* Order header */
+  
+  .orders-list .order-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px 17px;
+    margin: -21px -21px 20px;
+    background: linear-gradient(135deg, #edf6f5, #f5f9fb);
+    border-bottom: 1px solid #e2ecec;
+    border-left: 4px solid #0d9488;
+    border-radius: 15px 15px 0 0;
+    color: #183b4b;
+    font-weight: 650;
+  }
+  
+  /* Customer information */
+  
+  .orders-list .order-customer {
+    background: #f8fafc;
+    border: 1px solid #e8eef2;
+    border-radius: 12px;
+    padding: 17px;
+    margin-bottom: 15px;
+    line-height: 1.9;
+    color: #526575;
+    font-size: 13px;
+  }
+  
+  .orders-list .order-customer h3,
+  .orders-list .order-customer h4 {
+    color: #173c4b;
+    margin-bottom: 10px;
+    font-size: 15px;
+  }
+  
+  /* Order details */
+  
+  .orders-list .order-details {
+    background: #f0f8f7;
+    border: 1px solid #dcefeb;
+    border-radius: 11px;
+    padding: 14px 17px;
+    margin-bottom: 17px;
+    color: #365b60;
+    font-size: 13px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+  }
+  
+  /* Ordered products section */
+  
+  .orders-list .ordered-products {
+    background: #ffffff;
+    border: 1px solid #e5ecef;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 16px;
+    color: #244454;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  
+  /* Product table */
+  
+  .orders-list .ordered-products table {
+    width: 100%;
+    min-width: 500px;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 12px;
+    font-size: 12px;
+  }
+  
+  .orders-list .ordered-products th {
+    background: #edf5f5;
+    color: #31565e;
+    padding: 12px;
+    font-size: 11px;
+    font-weight: 750;
+    white-space: nowrap;
+  }
+  
+  .orders-list .ordered-products td {
+    padding: 12px;
+    border-bottom: 1px solid #edf1f3;
+    color: #405766;
+  }
+  
+  .orders-list .ordered-products tr:hover td {
+    background: #f7fbfa;
+  }
+  
+  /* Horizontal scroll for product tables */
+  
+  .orders-list .ordered-products {
+    overflow-x: auto;
+  }
+  
+  /* Order total footer */
+  
+  .orders-list .order-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #f3f8f7;
+    border: 1px solid #dfece8;
+    border-radius: 11px;
+    padding: 15px 17px;
+    margin-bottom: 16px;
+    color: #17675d;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  
+  /* Status management */
+  
+  .orders-list .order-status-section {
+    background: #f8fafc;
+    border: 1px solid #e5edf1;
+    border-radius: 12px;
+    padding: 17px;
+    margin-bottom: 15px;
+    color: #294654;
+  }
+  
+  .orders-list .order-status-section h3,
+  .orders-list .order-status-section h4 {
+    color: #173b4b;
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+  
+  /* Status dropdown */
+  
+  .orders-list .order-status-section select {
+    width: 100%;
+    max-width: 320px;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid #d6e2e8;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #294654;
+    font-size: 13px;
+    outline: none;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .orders-list .order-status-section select:focus {
+    border-color: #0d9488;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+  }
+  
+  /* Save status button */
+  
+  .orders-list .save-status-btn {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    padding: 11px 19px;
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .orders-list .save-status-btn:hover {
+    background: #1e40af;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(37, 99, 235, 0.2);
+  }
+  
+  /* Invoice section */
+  
+  .orders-list .invoice-section {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 5px;
+  }
+  
+  /* Download invoice button */
+  
+  .orders-list .download-invoice-btn {
+    background: linear-gradient(135deg, #0d9488, #087f72);
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 19px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .orders-list .download-invoice-btn:hover {
+    background: #06675e;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(13, 148, 136, 0.2);
+  }
+  
+  /* Search field */
+  
+  .admin-dashboard input[placeholder="Search Order ID, Customer Name or Phone"] {
+    min-height: 45px;
+    padding: 10px 14px;
+    border: 1px solid #dce5eb;
+    border-radius: 10px;
+    background: #ffffff;
+    outline: none;
+    transition: all 0.2s ease;
+  }
+  
+  .admin-dashboard input[placeholder="Search Order ID, Customer Name or Phone"]:focus {
+    border-color: #0d9488;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+  }
+  
+  /* Filter dropdowns */
+  
+  .admin-dashboard select {
+    border-radius: 9px;
+  }
+  
+  /* Clear filters */
+  
+  .admin-dashboard .clear-filters-btn {
+    background: #64748b;
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    padding: 11px 17px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .admin-dashboard .clear-filters-btn:hover {
+    background: #475569;
+    transform: translateY(-2px);
+  }
+  
+  /* Refresh orders */
+  
+  .admin-dashboard .refresh-btn {
+    background: #0d9488;
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    padding: 11px 17px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .admin-dashboard .refresh-btn:hover {
+    background: #087f72;
+    transform: translateY(-2px);
+  }
+  
+  /* Responsive layout */
+  
+  @media (max-width: 768px) {
+    .orders-list .order-card {
+      padding: 15px;
+    }
+  
+    .orders-list .order-card-header {
+      margin: -15px -15px 16px;
+      padding: 13px;
+    }
+  
+    .orders-list .order-footer {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  
+    .orders-list .invoice-section {
+      justify-content: stretch;
+    }
+  
+    .orders-list .download-invoice-btn {
+      width: 100%;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .orders-list {
+      gap: 15px;
+    }
+  
+    .orders-list .order-customer,
+    .orders-list .order-details,
+    .orders-list .order-status-section {
+      padding: 12px;
+    }
+  
+    .orders-list .order-status-section select {
+      max-width: 100%;
+    }
+  }
+  

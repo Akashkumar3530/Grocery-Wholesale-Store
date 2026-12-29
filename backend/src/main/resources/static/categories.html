@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>A-to-Z Index — Maheshwari Wholesale Kiranam</title>
+  <link rel="stylesheet" href="/store.css">
+</head>
+<body>
+  <header id="topbar" class="topbar"></header>
+  <main class="wrap">
+    <div class="crumb"><a href="/index.html">Portal</a> / A-to-Z Index</div>
+    <div class="head">
+      <h1>A-to-Z Kirana &amp; Wholesale Index</h1>
+      <span class="crumb" id="aisleCount"></span>
+    </div>
+    <div class="cat-grid" id="allCats"></div>
+  </main>
+  <script src="/store.js"></script>
+  <script>
+    renderTopbar('categories');
+    document.getElementById('aisleCount').textContent = `${MWK_AISLES.length} Departments`;
+    document.getElementById('allCats').innerHTML = MWK_AISLES.map(a => `
+      <a class="cat-card" href="/aisle.html?slug=${a.slug}">
+        <img src="${a.img}" alt="${a.name}" onerror="this.onerror=null;this.src='/images/default.png';">
+        <strong>${a.name}</strong>
+        <span>${a.subs.slice(1).join(' · ')}</span>
+      </a>
+    `).join('');
+  </script>
+</body>
+</html>
